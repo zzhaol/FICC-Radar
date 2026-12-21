@@ -1,5 +1,54 @@
 [
  {
+  "date": "2026-12-21",
+  "started_utc": "2026-12-21T00:16:11+00:00",
+  "attempts": 1,
+  "status": "ok",
+  "blob": {
+   "v": 1,
+   "kdf": "PBKDF2-SHA256",
+   "iter": 600000,
+   "salt": "cRxqoUzc2iPtQqqFKokDNA==",
+   "iv": "a3BvkQnT2hyvuJqX",
+   "ct": "sG9XZrrh4ShzePSZ1vWEgWTJQGMJl2mrnBFRp5CyxQYdLFYdFXlo+R4zWQS/RA6nezqvsGv3EV/tUW99k92+8zA/kTBWnVoV3wKLtPQo1chX3LD3GAKOzGVtxO63h12b8hyuMq78ZLMOX/qn8ilm748ZKjcaFvhar3kYf9H70W3/ZTYLUymVGCBzdDgaZ4P74F/nIvGLkmoMrv+brcofOIKPmoD5PlxjOSqkDS8y4HHQih71GeUpnUJH2owiHDtq4ZtDYQ/NLEIyDIBJAx0L7Lz7KFpsqMi20WrrA+yMxnkcZIFrnAaOGhlB9KlDUHvdIalQ2MJ+pb+b3wLQ4rVFy+HsT2FUOqJ6++X7SYrDPGuE2a9v7xK92SSNwp2IrcmBiGiwU2qQ+Z/WRSS4AYi5e8LK26Fv74tPJNo8NAzFGseWiNzAmI5AXSdwIMrfbDOX4FXAhsm/3atQ93k3oQ9a4hYlPq/NRiZTtzaGm3QRq3KWQAWxRhyEo+kag7pNGn7g13oowiR59uKhxp3pdrRFJy+KHYPD+NarI0wz1uVH5IFu3T4kgyW2j8FJ5oO+kJCnKYx2gLPMm0Ld90RY+RUoqU1e08j3MSXBrmfy6rNagY3n2/jYlHei1SFDy7SpbQK7RNA08h/OWEm+Y5N8iTDN3DRdg8XGEvsCC1KffwYuKLR0emPz47bW5BZgyxItHb5sXBSFthjNH7Fwk5pyj+Rx7mJvlvL+UElhTVvIikLTXH4yoh5a1UmlwjIUtHZonxE09/gR6sl0xPg3O2DhPtxopHhO9PMMgPFyva8in+zlKcVfNvbA2oozq/08n2/iRt9fit90mLKUWf7IuySpFUY3wmdw/54aq1XSQ0Kf3sYctIEoJK2Z6h3qKGnasCCVpa5QePr2pM75xCz3ObpQU3LPLCtxdnTPHvfusRwUUNjUO0kytvoDkiD0GWU+rcYQh5i+Ibpl2PWtjsAW3AvMdvJdaqePcOgJHu9aeQPwjEunUkrnGxqLUiUin6ubKbSVctaa0EPgEQfz8kQvI0fhUjwBXqkbHZyhTTmRoYpbHstd6B5zazumd2xJ+dHy//yoSQWNXlaSEibln6cxlMYur+gQ/xffiKSgtUVRml+PL7bHqjSfW57Wzpg9E3z5y57M3zsZRMPRhKtfut27dPR6y0Y7uNcdhNKp87jaR/lDYkAhkUtAN4aqmkaVtAsOJJLy//RTLM7SYcXuGh4iV8Q7s3LJAsLOopqpjhS22cIFxhuVIm75VH2+5Xf6zdJz6IJOw2tOw7wMH43Bi1zF9T38v+jK2nLozGwSJtF5sPY8yohiqoxxABr1cTkp3EPi5G7MA9D8WeEXozzPOsqEHJxvuos4Ep8VEmBGVo2TUe8CzR7JNI+3JO9X+KZ+ym/6gNVh+1TkeYW8gShhDicM0nEZS57RXiipm6My6PWkpDZsh2wlOZlROxqMPtGIzpqBKLLdZeljAuOYisEhy6yR9tBJLhry9/Xnx/CzAfkIOuEtjp0PxMfik9G1SP88dXcpHp4mO8FEPwjBGhwcweYLMGMYXAvQ6fgBcyDPzuimQmiLZtjRDbk2WTedyICbXEV9M7hv6hKYwMGERS6mBDTZQxuSWoBR8KAggHFqn5L5Z/MNk36vbsONwUe/aldG17U+eyScSUKLTzQyEF7qvztaDpOMISv2x24hLo77w7pTrMbrdevoJXF08wccKFLhEHZQypki9hLJwH1FaUsbaRilj2xLhVaSOZ5n5nAIqhvk26OSmg/MKYt6zgrFdUSl1K3KvLGXpXyoPboEj1KxHN3Q9Tp9+ByFLzpA0J/cCk1bWZWY/Z6BWWRPjsLuaAFSUJ6GOhHJ23ma2QotQ3g/VdpPyPvG4WOMuuSpeq3yogdOwrzMMjvq2YhJgIQQ/xag6mFtyXm4Q2EmXY0vjRqwOkSrDoRWAiFNwG2lp/eKeP5YT8DzGX0ndi8X/rHvZjqzb+PmSzyaQ7tKbVqGm7xR1sTAkVL+gT6ybEeTADVAV+1RFLicxtZ7UOsaYN0hca7FMkXcTwA4Gnl2uMk5Fb7uZycFRvWDFCthkkQHGhEroPJKiM3pupwv1UUSdvQomV0Hxj8oPIwUl/Q7B3ElumVFZghcBd4oOZ6IP6d4rMlvWMmq/22akTElNb1y8IPLWV5++P7kY3uYVgSF/Qi2b2J42l2z4jtqehotBj9zMG5FQdaesIbdNaOnJ8d4pw=="
+  },
+  "model": "gemini/gemini-3.5-flash-lite",
+  "input_tokens": 1012,
+  "output_tokens": 467,
+  "inputs": {
+   "y:TTF=F": {
+    "name": "TTF gas, Dutch (EUR/MWh)",
+    "last": 71.694,
+    "date": "2026-12-18"
+   },
+   "en:ttf_vol": {
+    "name": "TTF 30d realised vol (%)",
+    "last": 72.1,
+    "date": "2026-12-18"
+   },
+   "y:CO2.L": {
+    "name": "EUA carbon (EUR/t, ETC proxy)",
+    "last": 81.11,
+    "date": "2026-12-17"
+   },
+   "en:de_da": {
+    "name": "German day-ahead power (EUR/MWh, base)",
+    "last": 197.83,
+    "date": "2026-12-21"
+   },
+   "en:gen_cost": {
+    "name": "Gas plant cost: 2×TTF + 0.4×EUA (EUR/MWh)",
+    "last": 175.83,
+    "date": "2026-12-18"
+   },
+   "en:spark": {
+    "name": "Clean spark spread DE (EUR/MWh)",
+    "last": 22.0,
+    "date": "2026-12-21"
+   }
+  }
+ },
+ {
   "date": "2026-12-18",
   "started_utc": "2026-12-18T14:16:50+00:00",
   "attempts": 1,
