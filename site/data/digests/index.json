@@ -1,5 +1,16 @@
 [
  {
+  "date": "2026-12-22",
+  "kind": "digest",
+  "newsletters": 9,
+  "model": "gemini/gemini-3.5-flash-lite",
+  "window_start_utc": "2026-12-21T00:00:47+00:00",
+  "input_tokens": 34133,
+  "output_tokens": 2748,
+  "cards": 9,
+  "created_utc": "2026-12-22T00:17:06+00:00"
+ },
+ {
   "date": "2026-12-21",
   "kind": "digest",
   "newsletters": 3,
