@@ -403,15 +403,15 @@
  "weekly": {
   "attempts": {},
   "last_run": {
-   "week": "2026-W51",
-   "started_at": "2026-12-19T01:01:53+00:00",
+   "week": "2026-W52",
+   "started_at": "2026-12-26T01:02:43+00:00",
    "status": "ok",
    "error_text": null,
-   "notes_used": 1,
+   "notes_used": 6,
    "model": "gemini/gemini-3.5-flash-lite",
-   "input_tokens": 3296,
-   "output_tokens": 1652,
-   "finished_at": "2026-12-19T01:04:58+00:00"
+   "input_tokens": 8330,
+   "output_tokens": 1554,
+   "finished_at": "2026-12-26T01:12:04+00:00"
   }
  }
 }
