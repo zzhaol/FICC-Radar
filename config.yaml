@@ -43,6 +43,7 @@ focus:
 market:
   history_days: 400
   # Yahoo Finance tickers. group: fi | macro | chinahk | commodity | energy
+  # em: Eastmoney kline ids used when Yahoo returns less than 20 days for the ticker.
   yahoo:
     - {symbol: "ZN=F",     name: "UST 10y future",  group: fi,        unit: price}
     - {symbol: "ZB=F",     name: "UST bond future", group: fi,        unit: price}
@@ -53,14 +54,14 @@ market:
     - {symbol: "JPY=X",    name: "USDJPY",          group: macro,     unit: price}
     - {symbol: "EURUSD=X", name: "EURUSD",          group: macro,     unit: price}
     - {symbol: "HKD=X",    name: "USDHKD",          group: [macro, chinahk], unit: price}
-    - {symbol: "CNH=X",    name: "USDCNH",          group: [macro, chinahk], unit: price}
+    - {symbol: "CNH=X",    name: "USDCNH",          group: [macro, chinahk], unit: price, em: ["133.USDCNH", "119.USDCNH"]}
     - {symbol: "CNY=X",    name: "USDCNY",          group: chinahk,   unit: price}
     - {symbol: "ES=F",     name: "S&P 500 future",  group: macro,     unit: price}
     - {symbol: "^N225",    name: "Nikkei 225",      group: macro,     unit: price}
     - {symbol: "^HSI",     name: "Hang Seng",       group: [macro, chinahk], unit: price}
     - {symbol: "^HSCE",    name: "HS China Enterprises", group: chinahk, unit: price}
-    - {symbol: "HSTECH.HK", name: "Hang Seng Tech", group: chinahk,   unit: price}
-    - {symbol: "000300.SS", name: "CSI 300",        group: chinahk,   unit: price}
+    - {symbol: "HSTECH.HK", name: "Hang Seng Tech", group: chinahk,   unit: price, em: ["124.HSTECH"]}
+    - {symbol: "000300.SS", name: "CSI 300",        group: chinahk,   unit: price, em: ["1.000300"]}
     - {symbol: "^STOXX50E", name: "Euro Stoxx 50",  group: macro,     unit: price}
     - {symbol: "^VIX",     name: "VIX",             group: macro,     unit: price}
     - {symbol: "CL=F",     name: "WTI crude",       group: commodity, unit: price}

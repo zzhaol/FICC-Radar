@@ -317,11 +317,23 @@ def build(cfg: dict, now: datetime | None = None) -> dict:
     def do_yahoo() -> None:
         items = mcfg.get("yahoo", [])
         got = fetch_yahoo(items, days)
+        source = {s: "Yahoo Finance" for s in got}
+        for i in items:  # Yahoo sometimes serves only one day for a ticker: use the backup source
+            if len(got.get(i["symbol"], [])) < 20 and i.get("em"):
+                for secid in i["em"]:
+                    try:
+                        got[i["symbol"]], source[i["symbol"]] = asia.em_kline(secid), "Eastmoney"
+                        break
+                    except Exception as exc:
+                        log.warning("eastmoney backup %s for %s: %s", secid, i["symbol"], exc)
         raw_yahoo.update(got)
         for i in items:
             if i["symbol"] in got:
-                add("y:" + i["symbol"], {"name": i["name"], "group": i["group"], "unit": i["unit"], "source": "Yahoo Finance"}, got[i["symbol"]])
+                add("y:" + i["symbol"], {"name": i["name"], "group": i["group"], "unit": i["unit"], "source": source[i["symbol"]]}, got[i["symbol"]])
         missing = [i["symbol"] for i in items if i["symbol"] not in got]
+        short = [i["symbol"] for i in items if 0 < len(got.get(i["symbol"], [])) < 20]
+        if short:
+            errors["yahoo_short_history"] = "only 1-19 days from Yahoo and backup: " + ", ".join(short)
         if missing:
             errors["yahoo_missing"] = ", ".join(missing)
 

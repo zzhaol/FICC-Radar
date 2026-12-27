@@ -17,6 +17,7 @@ import requests
 UA = {"User-Agent": "Mozilla/5.0 (compatible; fi-dashboard/1.0; personal research)"}
 TIMEOUT = 30
 EM_URL = "https://datacenter-web.eastmoney.com/api/data/v1/get"
+EM_KLINE = "https://push2his.eastmoney.com/api/qt/stock/kline/get"
 Hist = list[tuple[str, float]]
 
 # Eastmoney RPTA_WEB_TREASURYYIELD field codes (checked against CI output 2026-12-12:
@@ -125,3 +126,30 @@ def spread(a: Hist, b: Hist) -> Hist:
 
 def today_iso() -> str:
     return datetime.utcnow().date().isoformat()
+
+
+def parse_em_kline(data: dict) -> Hist:
+    """Eastmoney daily kline 'YYYY-MM-DD,close' strings -> history."""
+    out = []
+    for k in ((data.get("data") or {}).get("klines") or []):
+        d, _, c = k.partition(",")
+        if (v := _num(c.split(",")[0])) is not None:
+            out.append((d[:10], v))
+    return out
+
+
+def em_kline(secid: str, days: int = 450) -> Hist:
+    """Daily closes from Eastmoney (e.g. 1.000300 = CSI 300, 124.HSTECH = Hang Seng Tech)."""
+    last_exc: Exception | None = None
+    for _ in range(2):
+        try:
+            r = requests.get(EM_KLINE, params={"secid": secid, "klt": 101, "fqt": 0, "lmt": days, "end": "20500101",
+                                               "fields1": "f1,f2,f3", "fields2": "f51,f53"}, headers=UA, timeout=TIMEOUT)
+            r.raise_for_status()
+            hist = parse_em_kline(r.json())
+            if hist:
+                return hist
+            last_exc = ValueError(f"Eastmoney kline {secid}: no data")
+        except (requests.RequestException, ValueError) as exc:
+            last_exc = exc
+    raise last_exc or ValueError(secid)

@@ -53,3 +53,8 @@ def test_monthly_series_hide_weekly_changes(monkeypatch):
     s = d["series"]["cn:cpi"]
     assert s["group"] == "chinahk" and s["chg_1d"] == -0.1 and s["chg_1w"] is None
     assert "vs prior" in market.text_block(d)
+
+
+def test_em_kline_parse():
+    data = {"data": {"name": "CSI 300", "klines": ["2026-12-24,3890.10", "2026-12-25,3902.84", "bad,row"]}}
+    assert asia.parse_em_kline(data) == [("2026-12-24", 3890.10), ("2026-12-25", 3902.84)]
