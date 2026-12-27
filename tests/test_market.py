@@ -60,7 +60,7 @@ def test_build_survives_all_sources_failing(monkeypatch):
     for fn in ("eastmoney", "fetch_censtatd", "fetch_ecb_10y"):
         monkeypatch.setattr(asia, fn, boom)
     from pipeline import energy
-    for fn in ("fetch_de_dayahead", "fetch_agsi"):
+    for fn in ("fetch_de_dayahead", "fetch_storage"):
         monkeypatch.setattr(energy, fn, boom)
     monkeypatch.setenv("AGSI_API_KEY", "SECRET123")
     cfg = {"market": {"yahoo": [{"symbol": "X", "name": "x", "group": "fi", "unit": "price"}],
