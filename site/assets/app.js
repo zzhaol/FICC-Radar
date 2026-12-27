@@ -520,15 +520,16 @@ function renderRV() {
   const idea = r => Math.abs(r.st.z) >= 1.5 ? (r.st.z > 0 ? r.sig.hi : r.sig.lo) : "No trade: near its 1y average";
   const focus = rows.find(r => r.sig.key === state.rvFocus) || rows[0];
   sec.innerHTML = `
-    <div class="tiles">${rows.map(r => { const [lbl, cls] = rvFlag(r.st.z); return `<div class="tile" data-rv="${r.sig.key}">
+    <div class="tiles">${rows.map(r => { const [lbl, cls] = rvFlag(r.st.z); return `<div class="tile rv-tile st-${cls}${r.sig.key === focus.sig.key ? " sel" : ""}" data-rv="${r.sig.key}">
       <div class="label">${esc(r.sig.name)}</div><div class="value">${bp(r.st.last)}</div>
-      <div class="chg">z <b>${(r.st.z > 0 ? "+" : "") + r.st.z.toFixed(2)}</b> · <span class="status-${cls}">${lbl}</span></div></div>`; }).join("")}</div>
+      <div class="chg"><span class="zval">z ${(r.st.z > 0 ? "+" : "") + r.st.z.toFixed(2)}</span> <span class="pill st-${cls}">${lbl}</span></div>
+      <div class="zbar"><i style="left:${Math.max(0, Math.min(100, 50 + r.st.z / 3 * 50))}%"></i></div></div>`; }).join("")}</div>
     <div class="card"><h2>RV signals, ranked by |z-score|</h2>
       <div class="tablewrap"><table>
         <thead><tr><th>Signal</th><th>Level</th><th>1w</th><th>1y mean</th><th>1y stdev</th><th>z-score</th><th>As of</th><th class="src">Status</th><th class="src">What the z-score points to</th></tr></thead>
         <tbody>${rows.map(r => { const [lbl, cls] = rvFlag(r.st.z); return `<tr data-rv="${r.sig.key}"><td>${esc(r.sig.name)}</td><td>${bp(r.st.last)}</td>
           <td>${r.st.chg1w == null ? "–" : fmtChg({ unit: "spread" }, r.st.chg1w)}</td><td>${bp(r.st.mean)}</td><td>${r.st.sd.toFixed(1)} bp</td>
-          <td><b>${(r.st.z > 0 ? "+" : "") + r.st.z.toFixed(2)}</b></td><td>${r.st.asOf}</td><td class="status-${cls}" style="text-align:left">${lbl}</td><td class="src" style="white-space:normal">${esc(idea(r))}</td></tr>`; }).join("")}</tbody>
+          <td><b>${(r.st.z > 0 ? "+" : "") + r.st.z.toFixed(2)}</b></td><td>${r.st.asOf}</td><td style="text-align:left"><span class="pill st-${cls}">${lbl}</span></td><td class="src" style="white-space:normal">${esc(idea(r))}</td></tr>`; }).join("")}</tbody>
       </table></div>
       <p class="hint">z = (today − 1y mean) ÷ 1y stdev. |z| ≥ 2 = stretched, 1.5 to 2 = watch. A high z says "unusual", not "it will come back": check the reason, carry and roll before a trade. Click a row to chart it.</p>
     </div>
@@ -547,8 +548,8 @@ function renderRV() {
     </div>`;
   const st = focus.st, xs = focus.pts.filter(p => p[0] >= focus.pts[focus.pts.length - 1][0] - 365 * 864e5);
   lineChart(document.getElementById("rv-chart"), {
-    series: [{ label: focus.sig.name, points: xs }, { label: "1y mean", color: "var(--text-secondary)", points: xs.map(p => [p[0], st.mean]) }],
-    band: { label: "± 2 stdev", lo: xs.map(p => [p[0], st.mean - 2 * st.sd]), hi: xs.map(p => [p[0], st.mean + 2 * st.sd]) },
+    series: [{ label: focus.sig.name, color: "var(--neon-pink)", points: xs }, { label: "1y mean", color: "var(--neon-cyan)", points: xs.map(p => [p[0], st.mean]) }],
+    band: { label: "± 2 stdev", color: "var(--neon-violet)", lo: xs.map(p => [p[0], st.mean - 2 * st.sd]), hi: xs.map(p => [p[0], st.mean + 2 * st.sd]) },
     yFmt: v => v.toFixed(0) + "bp", title: focus.sig.name,
   });
   renderCurve("rv-curve", state.market.curves.ust);
