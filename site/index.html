@@ -11,9 +11,22 @@
 </head>
 <body>
 <header class="top">
-  <div class="brand">
-    <h1>FICC Radar</h1>
-    <span class="sub">Rates · Macro · Commodities · Daily desk note</span>
+  <div class="brand-row">
+    <div class="menu-wrap">
+      <button type="button" id="menu-btn" class="menu-btn" aria-haspopup="true" aria-expanded="false" aria-controls="appmenu" title="Switch app">
+        <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span class="sr">Menu</span>
+      </button>
+      <nav id="appmenu" class="appmenu" hidden>
+        <a href="#home" data-app="home">Home</a>
+        <a href="#overview" data-app="dash"><b>Dashboard &amp; news</b><small>Markets, morning note, weekly report</small></a>
+        <a href="#rv" data-app="rv"><b>Rates RV monitor</b><small>Curve spreads, flies, z-scores</small></a>
+      </nav>
+    </div>
+    <a class="brand" href="#home">
+      <h1>FICC Radar</h1>
+      <span class="sub" id="app-sub">Rates · Macro · Commodities · Daily desk note</span>
+    </a>
   </div>
   <div class="top-right">
     <div class="copy">© 2026 terry_zhuo</div>
@@ -21,7 +34,7 @@
   </div>
 </header>
 <div id="banner" class="banner" hidden></div>
-<nav class="tabs" role="tablist">
+<nav class="tabs" id="dash-tabs" role="tablist">
   <button role="tab" data-tab="overview" aria-selected="true">Overview</button>
   <button role="tab" data-tab="fi">Fixed income</button>
   <button role="tab" data-tab="macro">Macro</button>
@@ -31,6 +44,24 @@
   <button role="tab" data-tab="weekly">Weekly</button>
   <button role="tab" data-tab="pipeline">Pipeline</button>
 </nav>
+<section id="view-home" class="home" hidden>
+  <h2 class="home-title">Choose a view</h2>
+  <div class="home-grid">
+    <a class="home-card" href="#overview">
+      <span class="kicker">App 1</span>
+      <h3>Dashboard &amp; news</h3>
+      <p>Live rates, macro, China &amp; HK and commodity data, the daily AI morning note and the weekly report.</p>
+      <span class="go">Open dashboard →</span>
+    </a>
+    <a class="home-card" href="#rv">
+      <span class="kicker">App 2</span>
+      <h3>Rates RV monitor</h3>
+      <p>Relative value on the UST and HKD curves: 2s10s, 5s30s, the 2s5s10s fly and HIBOR vs SOFR, with 1-year z-scores.</p>
+      <span class="go">Open RV monitor →</span>
+    </a>
+  </div>
+  <p class="hint">Switch at any time with the menu button at the top left.</p>
+</section>
 <main>
   <section id="tab-overview" class="tab">
     <div class="tiles" id="tiles"></div>
@@ -79,6 +110,7 @@
       </div>
     </div>
   </section>
+  <section id="tab-rv" class="tab" hidden></section>
   <section id="tab-pipeline" class="tab" hidden>
     <div class="card"><h2>How it works</h2>
       <ol class="flow">

@@ -1,5 +1,5 @@
 // Dashboard logic. Data files are built by GitHub Actions into ./data/.
-const state = { market: null, status: null, index: [], weekly: [], energyNotes: [], energyDay: null, commoditySub: "main", focus: "ust:10y", range: 365, password: null };
+const state = { market: null, status: null, index: [], weekly: [], energyNotes: [], energyDay: null, commoditySub: "main", focus: "ust:10y", rvFocus: "fly", range: 365, password: null };
 const TILES = ["ust:2y", "ust:10y", "jgb:10y", "cgb:10y", "spr:ust-cgb", "spr:ust-jgb", "hibor:1M", "y:^VIX", "f:BAMLH0A0HYM2",
   "y:JPY=X", "y:CNH=X", "y:DX-Y.NYB", "y:CL=F", "y:GC=F"];
 const RANGES = [["1M", 31], ["3M", 92], ["6M", 183], ["1Y", 365]];
@@ -41,15 +41,35 @@ function pts(s, days) {
   return h.map(([d, v]) => [Date.parse(d), v]).filter(p => p[0] >= end - days * 864e5);
 }
 
-// ------------------------------------------------------------------ tabs
+// ------------------------------------------------------------------ apps and tabs
+// Two apps share this page: the dashboard (tabs below) and the Rates RV monitor (#rv).
+// No hash = the start page (#home), where the reader picks an app.
+const DASH_TABS = ["overview", "fi", "macro", "chinahk", "commodity", "energy", "digest", "weekly", "pipeline"];
+const APP_SUB = { home: "Rates · Macro · Commodities · Daily desk note", dash: "Rates · Macro · Commodities · Daily desk note", rv: "Rates RV monitor · UST and HKD curves" };
+function routeOf(h) {
+  const t = (h || "").replace(/^#/, "");
+  return t === "rv" || t === "home" || DASH_TABS.includes(t) ? t : "home";
+}
+function appOf(name) { return name === "home" ? "home" : name === "rv" ? "rv" : "dash"; }
 function showTab(name) {
   if (name === "energy") { state.commoditySub = "energy"; name = "commodity"; }
-  else if (name === "commodity" && location.hash === "#energy") { /* keep sub-tab */ }
+  const app = appOf(name);
+  document.body.dataset.app = app;
+  document.getElementById("view-home").hidden = app !== "home";
+  document.getElementById("dash-tabs").hidden = app !== "dash";
+  document.querySelector("main").hidden = app === "home";
+  document.getElementById("app-sub").textContent = APP_SUB[app];
+  document.querySelectorAll("#appmenu [data-app]").forEach(a => a.setAttribute("aria-current", a.dataset.app === app ? "page" : "false"));
   document.querySelectorAll(".tabs button").forEach(b => b.setAttribute("aria-selected", b.dataset.tab === name));
   document.querySelectorAll(".tab").forEach(t => t.hidden = t.id !== "tab-" + name);
   const hash = name === "commodity" && state.commoditySub === "energy" ? "#energy" : "#" + name;
   if (location.hash !== hash) history.replaceState(null, "", hash);
+  closeMenu();
   renderVisible();
+}
+function closeMenu() {
+  document.getElementById("appmenu").hidden = true;
+  document.getElementById("menu-btn").setAttribute("aria-expanded", "false");
 }
 
 // ------------------------------------------------------------------ market
@@ -119,6 +139,7 @@ function renderVisible() {
   if (!state.market) return;
   let tab = (location.hash || "#overview").slice(1);
   if (tab === "energy") tab = "commodity";
+  if (tab === "rv") return renderRV();
   if (tab === "overview") {
     renderTiles(); renderGlobal();
     renderCurve("curve-ust", state.market.curves.ust); renderCurve("curve-jgb", state.market.curves.jgb); renderCurve("curve-cgb", state.market.curves.cgb);
@@ -452,6 +473,87 @@ function setupDigest() {
 }
 
 // ------------------------------------------------------------------ boot
+// ------------------------------------------------------------------ Rates RV monitor
+// Signals are built in the browser from market.json history (end-of-day data).
+// Each one: level in bp, 1w change, 1y mean and stdev, z-score, and the RV trade that the z-score points to.
+const RV_SIGNALS = [
+  { key: "2s10s", name: "UST 2s10s", legs: ["ust:2y", "ust:10y"], f: ([y2, y10]) => y10 - y2,
+    hi: "Curve is steep: flattener (sell 2y, buy 10y)", lo: "Curve is flat: steepener (buy 2y, sell 10y)" },
+  { key: "5s30s", name: "UST 5s30s", legs: ["ust:5y", "ust:30y"], f: ([y5, y30]) => y30 - y5,
+    hi: "Long end steep: 5s30s flattener", lo: "Long end flat: 5s30s steepener" },
+  { key: "fly", name: "UST 2s5s10s fly", legs: ["ust:2y", "ust:5y", "ust:10y"], f: ([y2, y5, y10]) => 2 * y5 - y2 - y10,
+    hi: "5y cheap vs wings: buy 5y, sell 2y and 10y", lo: "5y rich vs wings: sell 5y, buy 2y and 10y" },
+  { key: "hibor", name: "HIBOR 1M − SOFR", legs: ["hibor:1M", "f:SOFR"], f: ([h, s]) => h - s,
+    hi: "HKD rates high vs USD: receive HKD, pay USD", lo: "HKD rates low vs USD: pay HKD, receive USD" },
+];
+
+function rvSeries(sig) {
+  const S = state.market.series;
+  const maps = sig.legs.map(k => new Map(((S[k] || {}).hist || []).map(([d, v]) => [d, v])));
+  if (maps.some(m => !m.size)) return [];
+  return [...maps[0].keys()].sort().filter(d => maps.every(m => m.get(d) != null))
+    .map(d => [Date.parse(d), sig.f(maps.map(m => m.get(d))) * 100]);  // % -> bp
+}
+
+function rvStats(pts) {
+  if (pts.length < 40) return null;
+  const end = pts[pts.length - 1][0], win = pts.filter(p => p[0] >= end - 365 * 864e5).map(p => p[1]);
+  const mean = win.reduce((a, b) => a + b, 0) / win.length;
+  const sd = Math.sqrt(win.reduce((a, b) => a + (b - mean) ** 2, 0) / (win.length - 1));
+  const last = pts[pts.length - 1][1];
+  const wk = [...pts].reverse().find(p => p[0] <= end - 7 * 864e5);
+  return { last, mean, sd, z: sd > 0 ? (last - mean) / sd : 0, chg1w: wk ? last - wk[1] : null, n: win.length, asOf: new Date(end).toISOString().slice(0, 10) };
+}
+
+function rvFlag(z) {
+  const a = Math.abs(z);
+  return a >= 2 ? ["Stretched", "failed"] : a >= 1.5 ? ["Watch", "warning"] : ["Normal", "ok"];
+}
+
+function renderRV() {
+  const sec = document.getElementById("tab-rv");
+  if (!state.market) { sec.innerHTML = '<div class="card"><p class="hint">Loading market data…</p></div>'; return; }
+  const rows = RV_SIGNALS.map(sig => { const pts = rvSeries(sig); return { sig, pts, st: rvStats(pts) }; }).filter(r => r.st);
+  if (!rows.length) { sec.innerHTML = '<div class="card"><p class="hint">Not enough history for RV signals yet.</p></div>'; return; }
+  rows.sort((a, b) => Math.abs(b.st.z) - Math.abs(a.st.z));
+  const bp = v => (v > 0 ? "+" : "") + v.toFixed(1) + " bp";
+  const idea = r => Math.abs(r.st.z) >= 1.5 ? (r.st.z > 0 ? r.sig.hi : r.sig.lo) : "No trade: near its 1y average";
+  const focus = rows.find(r => r.sig.key === state.rvFocus) || rows[0];
+  sec.innerHTML = `
+    <div class="tiles">${rows.map(r => { const [lbl, cls] = rvFlag(r.st.z); return `<div class="tile" data-rv="${r.sig.key}">
+      <div class="label">${esc(r.sig.name)}</div><div class="value">${bp(r.st.last)}</div>
+      <div class="chg">z <b>${(r.st.z > 0 ? "+" : "") + r.st.z.toFixed(2)}</b> · <span class="status-${cls}">${lbl}</span></div></div>`; }).join("")}</div>
+    <div class="card"><h2>RV signals, ranked by |z-score|</h2>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Signal</th><th>Level</th><th>1w</th><th>1y mean</th><th>1y stdev</th><th>z-score</th><th>As of</th><th class="src">Status</th><th class="src">What the z-score points to</th></tr></thead>
+        <tbody>${rows.map(r => { const [lbl, cls] = rvFlag(r.st.z); return `<tr data-rv="${r.sig.key}"><td>${esc(r.sig.name)}</td><td>${bp(r.st.last)}</td>
+          <td>${r.st.chg1w == null ? "–" : fmtChg({ unit: "spread" }, r.st.chg1w)}</td><td>${bp(r.st.mean)}</td><td>${r.st.sd.toFixed(1)} bp</td>
+          <td><b>${(r.st.z > 0 ? "+" : "") + r.st.z.toFixed(2)}</b></td><td>${r.st.asOf}</td><td class="status-${cls}" style="text-align:left">${lbl}</td><td class="src" style="white-space:normal">${esc(idea(r))}</td></tr>`; }).join("")}</tbody>
+      </table></div>
+      <p class="hint">z = (today − 1y mean) ÷ 1y stdev. |z| ≥ 2 = stretched, 1.5 to 2 = watch. A high z says "unusual", not "it will come back": check the reason, carry and roll before a trade. Click a row to chart it.</p>
+    </div>
+    <div class="grid2">
+      <div class="card"><h2>${esc(focus.sig.name)} with 1y mean ± 2 stdev</h2><div id="rv-chart" class="chart tall"></div></div>
+      <div class="card"><h2>US Treasury curve</h2><div id="rv-curve" class="chart tall"></div></div>
+    </div>
+    <div class="card"><h2>Coming next</h2>
+      <ol class="flow">
+        <li><b>Nelson-Siegel fit</b> Fit the UST curve each day; the gap of each tenor to the fit shows rich or cheap points.</li>
+        <li><b>Carry and roll-down</b> What each trade earns in 3 months if the curve does not move.</li>
+        <li><b>Score and rank</b> Score = |z| + 2 × carry ratio; only signals with a short half-life.</li>
+        <li><b>Weekly pitch log</b> One trade each Monday with entry, target, stop and DV01, marked to market until it closes.</li>
+      </ol>
+      <p class="hint">Data: US Treasury par yields, FRED (SOFR), HKMA (HIBOR). End-of-day, public sources. Not investment advice.</p>
+    </div>`;
+  const st = focus.st, xs = focus.pts.filter(p => p[0] >= focus.pts[focus.pts.length - 1][0] - 365 * 864e5);
+  lineChart(document.getElementById("rv-chart"), {
+    series: [{ label: focus.sig.name, points: xs }, { label: "1y mean", color: "var(--text-secondary)", points: xs.map(p => [p[0], st.mean]) }],
+    band: { label: "± 2 stdev", lo: xs.map(p => [p[0], st.mean - 2 * st.sd]), hi: xs.map(p => [p[0], st.mean + 2 * st.sd]) },
+    yFmt: v => v.toFixed(0) + "bp", title: focus.sig.name,
+  });
+  renderCurve("rv-curve", state.market.curves.ust);
+}
+
 async function load() {
   const [m, st, idx, wk, en] = await Promise.allSettled([getJSON("data/market.json"), getJSON("data/status.json"),
     getJSON("data/digests/index.json"), getJSON("data/weekly/index.json"), getJSON("data/energy/notes.json")]);
@@ -466,6 +568,10 @@ async function load() {
 }
 
 document.addEventListener("click", ev => {
+  const mb = ev.target.closest("#menu-btn");
+  if (mb) { const m = document.getElementById("appmenu"); m.hidden = !m.hidden; mb.setAttribute("aria-expanded", String(!m.hidden)); return; }
+  if (!ev.target.closest(".menu-wrap")) closeMenu();
+  const rvk = ev.target.closest("[data-rv]"); if (rvk) { state.rvFocus = rvk.dataset.rv; renderRV(); document.getElementById("rv-chart").scrollIntoView({ behavior: "smooth", block: "center" }); return; }
   const tab = ev.target.closest(".tabs button"); if (tab) return showTab(tab.dataset.tab);
   const r = ev.target.closest("[data-range]"); if (r) { state.range = +r.dataset.range; return renderFocus(); }
   const ed = ev.target.closest("[data-enday]"); if (ed) { state.energyDay = ed.dataset.enday; return renderCommodity(); }
@@ -473,12 +579,10 @@ document.addEventListener("click", ev => {
   const k = ev.target.closest("[data-key]");
   if (k && state.market && state.market.series[k.dataset.key]) { state.focus = k.dataset.key; showTab("overview"); document.getElementById("focus-chart").scrollIntoView({ behavior: "smooth", block: "center" }); }
 });
-window.addEventListener("hashchange", () => {  // links like .../#macro open that tab
-  const h = (location.hash || "#overview").slice(1);
-  if (h === "energy" || h in GROUPS || ["overview", "digest", "weekly", "pipeline"].includes(h)) showTab(h);
-});
+window.addEventListener("hashchange", () => showTab(routeOf(location.hash)));  // links like .../#macro or .../#rv
+document.addEventListener("keydown", ev => { if (ev.key === "Escape") closeMenu(); });
 let resizeT; window.addEventListener("resize", () => { clearTimeout(resizeT); resizeT = setTimeout(renderVisible, 200); });
 setupDigest();
-showTab((location.hash || "#overview").slice(1) in { overview: 1, fi: 1, macro: 1, chinahk: 1, commodity: 1, energy: 1, digest: 1, weekly: 1, pipeline: 1 } ? (location.hash || "#overview").slice(1) : "overview");
+showTab(routeOf(location.hash));
 load();
 setInterval(load, 5 * 60 * 1000); // site redeploys about every 30 min
