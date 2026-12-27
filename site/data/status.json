@@ -421,30 +421,53 @@
    "trigger": "workflow_dispatch",
    "rag_hits": 0,
    "finished_at": "2026-12-27T18:28:53+00:00"
+  },
+  {
+   "run_date": "2026-12-22",
+   "started_at": "2026-12-27T18:30:22+00:00",
+   "status": "ok",
+   "stage_failed": null,
+   "error_text": null,
+   "newsletters_ingested": 11,
+   "input_tokens": 40054,
+   "output_tokens": 5730,
+   "model": "gemini/gemini-helium",
+   "timings_s": {
+    "preflight": 0.0,
+    "ingest": 2.4,
+    "enrich": 31.6,
+    "retrieve": 0.9,
+    "digest": 110.2,
+    "analysis": 126.4,
+    "publish": 0.1
+   },
+   "trigger": "workflow_dispatch",
+   "rag_hits": 7,
+   "finished_at": "2026-12-27T18:34:54+00:00"
   }
  ],
  "last_run": {
-  "run_date": "2026-12-21",
-  "started_at": "2026-12-27T18:21:02+00:00",
+  "run_date": "2026-12-22",
+  "started_at": "2026-12-27T18:30:22+00:00",
   "status": "ok",
   "stage_failed": null,
   "error_text": null,
-  "newsletters_ingested": 2,
-  "input_tokens": 13906,
-  "output_tokens": 2066,
+  "newsletters_ingested": 11,
+  "input_tokens": 40054,
+  "output_tokens": 5730,
   "model": "gemini/gemini-helium",
   "timings_s": {
    "preflight": 0.0,
-   "ingest": 0.7,
-   "enrich": 28.2,
-   "retrieve": 0.6,
-   "digest": 296.2,
-   "analysis": 145.3,
+   "ingest": 2.4,
+   "enrich": 31.6,
+   "retrieve": 0.9,
+   "digest": 110.2,
+   "analysis": 126.4,
    "publish": 0.1
   },
   "trigger": "workflow_dispatch",
-  "rag_hits": 0,
-  "finished_at": "2026-12-27T18:28:53+00:00"
+  "rag_hits": 7,
+  "finished_at": "2026-12-27T18:34:54+00:00"
  },
  "weekly": {
   "attempts": {},
