@@ -107,6 +107,32 @@ def test_power_cache_full_then_incremental(monkeypatch, tmp_path):
     assert len(calls) == 1 and calls[0][0] == date(2026, 12, 9)                                      # only the last 10 days
 
 
+def test_storage_cache_incremental_and_fallback(monkeypatch, tmp_path):
+    calls = []
+
+    def fake(s, e, key):
+        calls.append(s)
+        if key == "bad":
+            raise ValueError("AGSI: API key: blocked")
+        out, d = [], s
+        while d <= e:
+            out.append((d.isoformat(), 50.0))
+            d += timedelta(days=1)
+        return out
+
+    monkeypatch.setattr(energy, "fetch_agsi", fake)
+    monkeypatch.setattr(energy, "STORAGE_CACHE", tmp_path / "storage.json")
+    now = datetime(2026, 12, 18, 12, tzinfo=timezone.utc)
+    start, end = date(2020, 1, 1), date(2026, 12, 18)
+    h = energy.fetch_storage(start, end, "k", now)
+    assert h[0][0] == "2020-01-01" and calls == [start]
+    calls.clear()
+    assert energy.fetch_storage(start, end, "k", now + timedelta(hours=1)) == h and calls == []     # fresh cache: no request
+    energy.fetch_storage(start, end, "k", now + timedelta(hours=7))
+    assert calls == [date(2026, 11, 28)]                                                             # only the last 20 days
+    assert energy.fetch_storage(start, end, "bad", now + timedelta(hours=20)) == h                    # AGSI error: cached data
+
+
 def test_run_energy_stores_note_encrypted(monkeypatch, tmp_path):
     import run_energy
     from pipeline import crypto
