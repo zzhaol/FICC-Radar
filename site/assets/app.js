@@ -55,7 +55,10 @@ function showTab(name) {
 // ------------------------------------------------------------------ market
 function renderTiles() {
   const S = state.market.series;
-  document.getElementById("tiles").innerHTML = TILES.filter(k => S[k]).map(k => {
+  // A series with one day only (Yahoo gap) is swapped for a close substitute.
+  const SUB = { "y:CNH=X": "y:CNY=X" };
+  const keys = TILES.map(k => (S[k] && (S[k].hist || []).length > 1) || !SUB[k] ? k : SUB[k]);
+  document.getElementById("tiles").innerHTML = keys.filter(k => S[k]).map(k => {
     const s = S[k];
     return `<div class="tile" data-key="${k}"><div class="label">${esc(s.name)}</div><div class="value">${fmtVal(s)}</div>
       <div class="chg">1d ${fmtChg(s, s.chg_1d)} · 1w ${fmtChg(s, s.chg_1w)}</div></div>`;

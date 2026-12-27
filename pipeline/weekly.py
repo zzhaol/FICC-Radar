@@ -20,7 +20,7 @@ DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
 KEY_SERIES = [
     "ust:2y", "ust:10y", "ust:30y", "ust:2s10s", "jgb:10y", "jgb:30y", "cgb:10y", "ecb:10y",
     "spr:ust-jgb", "spr:ust-cgb", "hibor:1M", "f:BAMLC0A0CM", "f:BAMLH0A0HYM2", "y:^MOVE", "y:^VIX",
-    "y:DX-Y.NYB", "y:JPY=X", "y:CNH=X", "y:EURUSD=X", "y:ES=F", "y:^N225", "y:^HSI", "y:000300.SS",
+    "y:DX-Y.NYB", "y:JPY=X", "y:CNH=X", "y:EURUSD=X", "y:ES=F", "y:^N225", "y:^HSI", "y:510300.SS",
     "y:CL=F", "y:GC=F", "y:HG=F",
 ]
 

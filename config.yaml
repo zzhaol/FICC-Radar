@@ -43,6 +43,7 @@ focus:
 market:
   history_days: 400
   # Yahoo Finance tickers. group: fi | macro | chinahk | commodity | energy
+  # Since Dec 2026 Yahoo serves only 1 day for HSTECH.HK and 000300.SS, so their ETFs are used.
   yahoo:
     - {symbol: "ZN=F",     name: "UST 10y future",  group: fi,        unit: price}
     - {symbol: "ZB=F",     name: "UST bond future", group: fi,        unit: price}
@@ -59,8 +60,8 @@ market:
     - {symbol: "^N225",    name: "Nikkei 225",      group: macro,     unit: price}
     - {symbol: "^HSI",     name: "Hang Seng",       group: [macro, chinahk], unit: price}
     - {symbol: "^HSCE",    name: "HS China Enterprises", group: chinahk, unit: price}
-    - {symbol: "HSTECH.HK", name: "Hang Seng Tech", group: chinahk,   unit: price}
-    - {symbol: "000300.SS", name: "CSI 300",        group: chinahk,   unit: price}
+    - {symbol: "3033.HK",   name: "Hang Seng Tech (ETF 3033 proxy)", group: chinahk, unit: price}
+    - {symbol: "510300.SS", name: "CSI 300 (ETF 510300 proxy)", group: chinahk, unit: price}
     - {symbol: "^STOXX50E", name: "Euro Stoxx 50",  group: macro,     unit: price}
     - {symbol: "^VIX",     name: "VIX",             group: macro,     unit: price}
     - {symbol: "CL=F",     name: "WTI crude",       group: commodity, unit: price}

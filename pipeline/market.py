@@ -107,18 +107,6 @@ def fetch_yahoo(items: list[dict], days: int) -> dict[str, Hist]:
                 out[s] = hist
         except Exception as exc:  # one bad ticker must not stop the others
             log.warning("yahoo %s: %s", s, exc)
-    # The batch download sometimes returns only the last day for a ticker
-    # (seen for CNH=X, HSTECH.HK, 000300.SS). Ask for those one by one.
-    for s in symbols:
-        if len(out.get(s, [])) >= 20:
-            continue
-        try:
-            h = yf.Ticker(s).history(period=f"{max(days // 365 + 1, 1)}y", interval="1d", auto_adjust=False)
-            hist = [(idx.strftime("%Y-%m-%d"), float(v)) for idx, v in h["Close"].dropna().items()]
-            if len(hist) > len(out.get(s, [])):
-                out[s] = hist
-        except Exception as exc:
-            log.warning("yahoo single %s: %s", s, exc)
     return out
 
 
