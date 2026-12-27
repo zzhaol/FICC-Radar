@@ -66,6 +66,7 @@ jobs:
           GMAIL_REFRESH_TOKEN: ${{ secrets.GMAIL_REFRESH_TOKEN }}
           DIGEST_PASSWORD: ${{ secrets.DIGEST_PASSWORD }}
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+          AGSI_API_KEY: ${{ secrets.AGSI_API_KEY }}
           FORCE: ${{ inputs.force_digest }}
           DATE: ${{ inputs.date }}
         run: |

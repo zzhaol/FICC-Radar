@@ -144,7 +144,7 @@ The site URL shows in Settings → Pages.
 
 | Source | What | Key? |
 |---|---|---|
-| Yahoo Finance | UST futures, ^TNX/^TYX, MOVE, VIX, DXY, USDJPY, USDCNH/CNY, EURUSD, USDHKD, S&P, Nikkei, HSI, HSCEI, HS Tech, CSI 300, Euro Stoxx, oil, gas, metals | no |
+| Yahoo Finance | UST futures, ^TNX/^TYX, MOVE, VIX, DXY, USDJPY, USDCNH/CNY, EURUSD, USDHKD, S&P, Nikkei, HSI, HSCEI, HS Tech and CSI 300 (ETF proxies 3033.HK, 510300.SS), Euro Stoxx, oil, gas, metals | no |
 | US Treasury | daily par yield curve | no |
 | Japan MOF | JGB curve | no |
 | Eastmoney data center | CGB 2/5/10/30y (ChinaBond), China CPI, PPI, PMI, M2, LPR, exports, GDP | no |

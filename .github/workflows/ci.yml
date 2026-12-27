@@ -29,6 +29,6 @@ jobs:
           d = json.load(open("site/data/market.json"))
           print("series:", len(d["series"]), "curves:", list(d["curves"]))
           for k, s in d["series"].items():
-              print(f"  {k:<18} {s['name']:<26} {s['last']:>10} {s['last_date']}")
+              print(f"  {k:<18} {s['name']:<26} {s['last']:>10} {s['last_date']}  ({len(s['hist'])} pts)")
           print("errors:", json.dumps(d["errors"], indent=1))
           PY
