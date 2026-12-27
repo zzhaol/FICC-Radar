@@ -13,13 +13,13 @@
  {
   "date": "2026-12-26",
   "kind": "digest",
-  "newsletters": 1,
-  "model": "gemini/gemini-4-hydrogen",
-  "window_start_utc": "2026-12-25T00:00:49+00:00",
-  "input_tokens": 13684,
-  "output_tokens": 1339,
-  "cards": 1,
-  "created_utc": "2026-12-26T00:13:14+00:00"
+  "newsletters": 2,
+  "model": "gemini/gemini-helium",
+  "window_start_utc": "2026-12-24T21:15:00+00:00",
+  "input_tokens": 17562,
+  "output_tokens": 2230,
+  "cards": 2,
+  "created_utc": "2026-12-27T19:11:57+00:00"
  },
  {
   "date": "2026-12-25",
