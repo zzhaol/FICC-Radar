@@ -470,6 +470,10 @@ document.addEventListener("click", ev => {
   const k = ev.target.closest("[data-key]");
   if (k && state.market && state.market.series[k.dataset.key]) { state.focus = k.dataset.key; showTab("overview"); document.getElementById("focus-chart").scrollIntoView({ behavior: "smooth", block: "center" }); }
 });
+window.addEventListener("hashchange", () => {  // links like .../#macro open that tab
+  const h = (location.hash || "#overview").slice(1);
+  if (h === "energy" || h in GROUPS || ["overview", "digest", "weekly", "pipeline"].includes(h)) showTab(h);
+});
 let resizeT; window.addEventListener("resize", () => { clearTimeout(resizeT); resizeT = setTimeout(renderVisible, 200); });
 setupDigest();
 showTab((location.hash || "#overview").slice(1) in { overview: 1, fi: 1, macro: 1, chinahk: 1, commodity: 1, energy: 1, digest: 1, weekly: 1, pipeline: 1 } ? (location.hash || "#overview").slice(1) : "overview");

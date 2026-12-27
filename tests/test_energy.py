@@ -17,12 +17,12 @@ def test_agsi_parse_skips_bad_rows():
     assert energy.parse_agsi(rows) == [("2026-12-13", 72.0), ("2026-12-15", 71.2)]
 
 
-def test_spark_spread_uses_last_known_gas_and_carbon():
-    power = [("2026-12-14", 120.0), ("2026-12-15", 100.0)]  # 15th: no gas price that day (holiday)
-    gas = [("2026-12-14", 40.0)]
-    carbon = [("2026-12-14", 80.0)]
-    assert energy.spark_spread(power, gas, carbon) == [("2026-12-14", 8.0), ("2026-12-15", -12.0)]
-    assert energy.gen_cost(gas, carbon) == [("2026-12-14", 112.0)]
+def test_spark_spread_only_on_gas_trading_days():
+    power = [("2026-12-14", 120.0), ("2026-12-15", 100.0), ("2026-12-16", 90.0)]  # 15th: holiday, no gas
+    gas = [("2026-12-14", 40.0), ("2026-12-16", 30.0)]
+    carbon = [("2026-12-14", 80.0)]  # carbon missing on the 16th: last known value is used
+    assert energy.spark_spread(power, gas, carbon) == [("2026-12-14", 8.0), ("2026-12-16", -2.0)]
+    assert energy.gen_cost(gas, carbon) == [("2026-12-14", 112.0), ("2026-12-16", 92.0)]
 
 
 def test_realized_vol_flat_is_zero_and_length():

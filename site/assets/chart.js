@@ -73,8 +73,17 @@ function lineChart(el, opts) {
   } else {
     const labs = opts.xLabels || [];
     const every = Math.max(1, Math.ceil(26 / ((W - m.l - m.r) / Math.max(labs.length - 1, 1))));
+    let lastX = -Infinity;
+    const minGap = 26;
     labs.forEach((lab, i) => {
-      if (i % every === 0 || i === labs.length - 1) _el("text", { x: X(i), y: H - 6, "text-anchor": "middle" }, axis).textContent = lab;
+      const isLast = i === labs.length - 1;
+      if (!(i % every === 0 || isLast)) return;
+      if (X(i) - lastX < minGap) {
+        if (!isLast) return;
+        axis.lastChild && axis.lastChild.remove();  // keep the last tenor, drop the one too close to it
+      }
+      _el("text", { x: X(i), y: H - 6, "text-anchor": "middle" }, axis).textContent = lab;
+      lastX = X(i);
     });
   }
   if (band) {

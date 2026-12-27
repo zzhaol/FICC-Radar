@@ -147,10 +147,17 @@ def asof(hist: Hist):
 
 
 def spark_spread(power: Hist, gas: Hist, carbon: Hist) -> Hist:
-    """Clean spark spread on power days: power - 2.0 x gas - 0.4 x carbon (EUR/MWh)."""
+    """Clean spark spread: power - 2.0 x gas - 0.4 x carbon (EUR/MWh).
+
+    Weekdays only: weekend and holiday power is cheap (low demand) and gas does
+    not trade, so a weekend spread compares two different things.
+    """
     g, c = asof(gas), asof(carbon)
+    gas_days = {d for d, _ in gas}
     out = []
     for d, p in power:
+        if d not in gas_days:
+            continue
         gv, cv = g(d), c(d)
         if gv is not None and cv is not None:
             out.append((d, round(p - HEAT_RATE * gv - EMISSION * cv, 2)))
@@ -306,7 +313,7 @@ def build_into(series_add, yahoo_hist: dict[str, Hist], now: datetime, errors: d
     if ttf and eua:
         series_add("en:gen_cost", {**meta, "name": "Gas plant cost: 2×TTF + 0.4×EUA (EUR/MWh)", "unit": "price", "dp": 2, "source": "Calculated"}, gen_cost(ttf, eua))
     if spark:
-        series_add("en:spark", {**meta, "name": "Clean spark spread DE (EUR/MWh)", "unit": "level", "dp": 1, "sign": True, "source": "Calculated"}, spark)
+        series_add("en:spark", {**meta, "name": "Clean spark spread DE (EUR/MWh, gas trading days)", "unit": "level", "dp": 1, "sign": True, "source": "Calculated"}, spark)
     if storage:
         series_add("en:storage", {**meta, "name": "EU gas storage (% full)", "unit": "pct", "dp": 1, "suffix": "%", "source": "GIE AGSI"}, storage)
     if dev:
