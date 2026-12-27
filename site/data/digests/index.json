@@ -4,11 +4,11 @@
   "kind": "digest",
   "newsletters": 1,
   "model": "gemini/gemini-4-hydrogen",
-  "window_start_utc": "2026-12-26T00:00:50+00:00",
-  "input_tokens": 14272,
-  "output_tokens": 1292,
+  "window_start_utc": "2026-12-25T21:15:00+00:00",
+  "input_tokens": 15782,
+  "output_tokens": 1351,
   "cards": 1,
-  "created_utc": "2026-12-26T23:45:48+00:00"
+  "created_utc": "2026-12-27T19:20:19+00:00"
  },
  {
   "date": "2026-12-26",
