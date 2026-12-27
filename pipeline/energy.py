@@ -57,6 +57,9 @@ def parse_energy_charts(data: dict) -> Hist:
 
 
 POWER_CACHE = SITE_DATA / "energy" / "power_cache.json"
+# GIE AGSI blocks a key that pulls 6 years every hour, so storage is cached too.
+STORAGE_CACHE = SITE_DATA / "energy" / "storage_cache.json"
+STORAGE_REFRESH_H = 6
 POWER_REFRESH_H = 3  # day-ahead prices change once a day; Energy-Charts rate-limits (HTTP 429)
 
 
@@ -112,6 +115,33 @@ def parse_agsi(rows: list[dict]) -> Hist:
         if d and math.isfinite(v):
             out[d] = v
     return sorted(out.items())
+
+
+def fetch_storage(start: date, end: date, key: str, now: datetime | None = None) -> Hist:
+    """EU storage % full, cached in a committed file: full history once, then the last 20 days
+    every STORAGE_REFRESH_H hours. If AGSI fails, the cached data is used."""
+    now = now or datetime.now(timezone.utc)
+    try:
+        cache = json.loads(STORAGE_CACHE.read_text(encoding="utf-8"))
+    except (FileNotFoundError, json.JSONDecodeError):
+        cache = {}
+    hist = {d: v for d, v in cache.get("hist", [])}
+    covered = bool(hist) and min(hist) <= (start + timedelta(days=7)).isoformat()
+    fetched = cache.get("fetched_utc")
+    if covered and fetched and now - datetime.fromisoformat(fetched) < timedelta(hours=STORAGE_REFRESH_H):
+        return sorted((d, v) for d, v in hist.items() if d >= start.isoformat())
+    s = max(start, date.fromisoformat(max(hist)) - timedelta(days=20)) if covered else start
+    try:
+        hist.update(dict(fetch_agsi(s, end, key)))
+    except (requests.RequestException, ValueError) as exc:
+        if not covered:
+            raise
+        log.warning("AGSI failed, using cached storage from %s: %s", fetched, exc)
+        return sorted((d, v) for d, v in hist.items() if d >= start.isoformat())
+    keep = sorted((d, v) for d, v in hist.items() if d >= start.isoformat())
+    STORAGE_CACHE.parent.mkdir(parents=True, exist_ok=True)
+    STORAGE_CACHE.write_text(json.dumps({"fetched_utc": now.isoformat(timespec="seconds"), "hist": keep}, separators=(",", ":")) + "\n", encoding="utf-8")
+    return keep
 
 
 def fetch_agsi(start: date, end: date, key: str) -> Hist:
@@ -296,7 +326,7 @@ def build_into(series_add, yahoo_hist: dict[str, Hist], now: datetime, errors: d
         key = secret("AGSI_API_KEY", required=False)
         if not key:
             raise ValueError("AGSI_API_KEY secret not set (free key from agsi.gie.eu)")
-        got["storage"] = fetch_agsi(date(today.year - 6, 1, 1), today, key)
+        got["storage"] = fetch_storage(date(today.year - 6, 1, 1), today, key)
 
     guard("energy_power", do_power)
     guard("energy_storage", do_storage)
