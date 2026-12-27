@@ -7,8 +7,8 @@ max_digest_attempts_per_day: 3 # stop retrying after this many failed tries
 # --- LLM: change "provider" and "model" to switch. One line each. ---
 llm:
   provider: gemini             # gemini | anthropic
-  model: gemini-4-hydrogen     # e.g. gemini-3.5-flash-lite, claude-haiku-5-5
-  fallback_models: [gemini-3.5-flash-lite]  # tried in order if the main model fails (same provider)
+  model: gemini-helium         # replaced gemini-4-hydrogen (Dec 2026); e.g. gemini-3.5-flash-lite, claude-haiku-5-5
+  fallback_models: [gemini-4-hydrogen, gemini-3.5-flash-lite]  # tried in order if the main model fails (same provider)
   max_output_tokens: 24000     # Gemini counts "thinking" tokens here (8000 was too small for gemini-4-hydrogen); the prompt keeps the note at 250-450 words
   max_input_tokens: 60000      # bodies are cut proportionally above this
   temperature: 0.4
