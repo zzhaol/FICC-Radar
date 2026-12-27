@@ -176,3 +176,14 @@ footer { color: var(--text-secondary); font-size: 12px; padding: 16px 20px 28px;
 .home-card .go { color: var(--series-1); font-weight: 600; }
 body[data-app="home"] footer { margin-top: 24px; }
 .tabs[hidden], main[hidden] { display: none; }
+
+/* Signal words and notes: one clear colour per meaning */
+.sig { display: inline-block; padding: 1px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: .3px; border: 1px solid currentColor; }
+.sig-failed { color: #ff5c5c; background: rgba(255, 92, 92, .14); }   /* Stretched */
+.sig-warning { color: #ffc23d; background: rgba(255, 194, 61, .14); } /* Watch */
+.sig-ok { color: #3ddc97; background: rgba(61, 220, 151, .12); }      /* Normal */
+b.z-failed { color: #ff5c5c; } b.z-warning { color: #ffc23d; }
+td.idea-failed, td.idea-warning { color: var(--text-primary); font-weight: 600; }
+.note-warn, .note-info { margin: 8px 0 0; padding: 8px 12px; border-radius: 6px; font-size: 12px; }
+.note-warn { color: #ffc23d; background: rgba(255, 194, 61, .10); border-left: 3px solid #ffc23d; }
+.note-info { color: #7cc4ff; background: rgba(51, 140, 237, .10); border-left: 3px solid #338ced; }
