@@ -1,5 +1,64 @@
 [
  {
+  "date": "2026-12-28",
+  "started_utc": "2026-12-28T00:04:42+00:00",
+  "attempts": 1,
+  "status": "ok",
+  "blob": {
+   "v": 1,
+   "kdf": "PBKDF2-SHA256",
+   "iter": 600000,
+   "salt": "s/C5Fvq2iwM6+gcsIO/N2A==",
+   "iv": "+PUAitQrba3UesbZ",
+   "ct": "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"
+  },
+  "model": "gemini/gemini-helium",
+  "input_tokens": 1218,
+  "output_tokens": 1032,
+  "inputs": {
+   "y:TTF=F": {
+    "name": "TTF gas, Dutch (EUR/MWh)",
+    "last": 63.84,
+    "date": "2026-12-24"
+   },
+   "en:ttf_vol": {
+    "name": "TTF 30d realised vol (%)",
+    "last": 72.1,
+    "date": "2026-12-24"
+   },
+   "y:CO2.L": {
+    "name": "EUA carbon (EUR/t, ETC proxy)",
+    "last": 82.815,
+    "date": "2026-12-24"
+   },
+   "en:de_da": {
+    "name": "German day-ahead power (EUR/MWh, base)",
+    "last": 32.85,
+    "date": "2026-12-28"
+   },
+   "en:gen_cost": {
+    "name": "Gas plant cost: 2×TTF + 0.4×EUA (EUR/MWh)",
+    "last": 160.81,
+    "date": "2026-12-24"
+   },
+   "en:spark": {
+    "name": "Clean spark spread DE (EUR/MWh, gas trading days)",
+    "last": -78.8,
+    "date": "2026-12-24"
+   },
+   "en:storage": {
+    "name": "EU gas storage (% full)",
+    "last": 54.79,
+    "date": "2026-12-25"
+   },
+   "en:storage_dev": {
+    "name": "EU storage vs 5y average (pp)",
+    "last": -18.08,
+    "date": "2026-12-25"
+   }
+  }
+ },
+ {
   "date": "2026-12-25",
   "started_utc": "2026-12-25T00:07:31+00:00",
   "attempts": 1,
