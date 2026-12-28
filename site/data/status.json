@@ -611,14 +611,14 @@
   "attempts": {},
   "last_run": {
    "week": "2026-W52",
-   "started_at": "2026-12-26T01:02:43+00:00",
+   "started_at": "2026-12-28T17:58:30+00:00",
    "status": "ok",
    "error_text": null,
-   "notes_used": 6,
-   "model": "gemini/gemini-3.5-flash-lite",
-   "input_tokens": 8330,
-   "output_tokens": 1554,
-   "finished_at": "2026-12-26T01:12:04+00:00"
+   "notes_used": 7,
+   "model": "gemini/gemini-helium",
+   "input_tokens": 15607,
+   "output_tokens": 3403,
+   "finished_at": "2026-12-28T17:59:24+00:00"
   }
  }
 }
