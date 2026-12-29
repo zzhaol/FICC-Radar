@@ -4,7 +4,7 @@ from datetime import datetime, timezone
 import pytest
 
 import run_daily
-from pipeline import crypto, gmail, llm, market, store
+from pipeline import crypto, gmail, llm, market, news, store
 from pipeline.clean import Newsletter
 from pipeline.llm import LLMResult
 
@@ -30,6 +30,7 @@ def env(tmp_path, monkeypatch):
     monkeypatch.setattr(run_daily, "now_utc", lambda: datetime(2026, 12, 11, 23, 30, tzinfo=timezone.utc))
     monkeypatch.setattr(market, "build", lambda cfg: {"series": {}, "curves": {}, "errors": {}})
     monkeypatch.setattr(market, "save", lambda d: None)
+    monkeypatch.setattr(news, "collect", lambda cfg, start, end=None: ([], {}))
     calls = {"llm": 0}
 
     def fake_llm(cfg, system, user, json_mode=False):
@@ -79,6 +80,18 @@ def test_empty_inbox_publishes_notice(env, monkeypatch):
     assert run_daily.main([]) == 0 and calls["llm"] == 0
     assert "No newsletters received" in note(tmp, "2026-12-11")["note"]
     assert status(tmp)["last_run"]["status"] == "warning"
+
+
+def test_headlines_only_note_when_inbox_empty(env, monkeypatch):
+    tmp, calls, _ = env
+    monkeypatch.setattr(gmail, "fetch_newsletters", lambda cfg, start, end=None: [])
+    item = news.Headline("SCMP", "HKMA keeps base rate", "", "https://scmp/x", datetime(2026, 12, 11, 22, tzinfo=timezone.utc))
+    monkeypatch.setattr(news, "collect", lambda cfg, start, end=None: ([item], {"SCMP": 1}))
+    assert run_daily.main([]) == 0 and calls["llm"] == 1  # note only, no per-newsletter cards
+    n = note(tmp)
+    assert n["note"].startswith("FI WRAP") and n["analysis"] is None
+    last = status(tmp)["last_run"]
+    assert last["status"] == "ok" and last["news_items"] == 1 and last["news_sources"] == {"SCMP": 1}
 
 
 def test_failure_recorded_and_retry_limit(env, monkeypatch):
