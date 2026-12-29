@@ -83,6 +83,6 @@ def test_fred_stops_after_two_timeouts(monkeypatch):
         raise requests.Timeout("slow")
 
     monkeypatch.setattr(market, "fetch_fred", slow)
-    cfg = {"market": {"fred": [{"id": c, "name": c, "group": "fi", "unit": "yield"} for c in "ABCDE"]}}
+    cfg = {"market": {"energy": False, "fred": [{"id": c, "name": c, "group": "fi", "unit": "yield"} for c in "ABCDE"]}}
     d = market.build(cfg)
     assert calls == ["A", "B"] and "E (skipped)" in d["errors"]["fred"]
