@@ -2,13 +2,13 @@
  {
   "date": "2026-12-31",
   "kind": "digest",
-  "newsletters": 6,
+  "newsletters": 7,
   "model": "gemini/gemini-helium",
   "window_start_utc": "2026-12-30T00:00:50+00:00",
-  "input_tokens": 29353,
-  "output_tokens": 3848,
-  "cards": 6,
-  "created_utc": "2026-12-31T00:04:38+00:00"
+  "input_tokens": 40008,
+  "output_tokens": 3671,
+  "cards": 7,
+  "created_utc": "2026-12-31T11:31:16+00:00"
  },
  {
   "date": "2026-12-30",
