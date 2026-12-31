@@ -33,6 +33,35 @@ gmail:
   first_run_lookback_hours: 26
   max_messages: 60
 
+# --- Public news headlines (headline + summary + link only; articles are never opened) ---
+# Each source is best-effort. Items outside the note window are dropped; duplicates are removed.
+news:
+  enabled: true
+  max_total: 80               # all sources together
+  sources:
+    - tag: CNBC
+      urls: ["https://www.cnbc.com/id/15839069/device/rss/rss.html",    # Markets
+             "https://www.cnbc.com/id/100003114/device/rss/rss.html"]   # Top news
+      max_items: 20
+      keywords: [market, stock, bond, yield, treasury, fed, rate, inflation, dollar, oil, gold, economy, jobs, tariff, china, bank, earnings, s&p, dow, nasdaq, debt, credit]
+    - tag: SCMP
+      url: "https://www.scmp.com/rss/92/feed"                           # Business
+      max_items: 15
+    - tag: Eastmoney
+      kind: eastmoney
+      url: "https://np-listapi.eastmoney.com/comm/web/getFastNewsList"  # 7x24 flash (Chinese)
+      max_pages: 15
+      max_items: 30
+      # Only market items: PBOC, bonds, yuan, data, policy, HK/China indexes.
+      keywords: [央行, 人民银行, 国债, 债券, 债市, 收益率, 利率, LPR, 逆回购, MLF, 降准, 降息, 人民币, 离岸, 汇率, 外汇,
+                 CPI, PPI, PMI, GDP, 社融, 信贷, M2, 财政部, 国务院, 证监会, 金融监管, 恒生, 港股, 恒指, 沪指, 上证, 深成指, 美联储, 关税, 特别国债]
+    - tag: Fed
+      url: "https://www.federalreserve.gov/feeds/press_all.xml"
+      max_items: 5
+    - tag: HKMA
+      url: "https://www.hkma.gov.hk/eng/other-information/rss/rss_press-release.xml"
+      max_items: 8
+
 # --- Focus (sent to the LLM as context) ---
 focus:
   primary: [US rates, JGBs, European govvies, swap spreads, curve, vol, auctions, central banks]

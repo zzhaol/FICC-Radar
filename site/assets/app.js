@@ -302,7 +302,7 @@ function renderDigestList() {
 
 function formatDigest(text) {
   return esc(text)
-    .replace(/^(FI WRAP.*|THEME OF THE DAY:|CROWDED TRADE \/ PAIN:|DESK NOTES:|TODAY'S CATALYSTS \(HKT\):|CONTRARIAN \/ TENSION:|LINKS:)/gm, '<span class="h">$1</span>')
+    .replace(/^(FI WRAP.*|THEME OF THE DAY:|CROWDED TRADE \/ PAIN:|DESK NOTES:|HK &amp; CHINA:|TODAY'S CATALYSTS \(HKT\):|CONTRARIAN \/ TENSION:|LINKS:)/gm, '<span class="h">$1</span>')
     .replace(/(https?:\/\/[^\s<)\]]+)/g, '<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>');
 }
 

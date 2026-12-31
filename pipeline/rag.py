@@ -25,7 +25,7 @@ WORD = re.compile(r"[a-z0-9][a-z0-9.%-]*", re.I)
 CJK = re.compile(r"[぀-ヿ㐀-䶿一-鿿]+")
 STOP = set("the a an and or of to in on for with at by from is are was were be been it its this that as into over after "
            "than more less up down new says said will would could may might has have had not no but if so".split())
-SECTION = re.compile(r"^(THEME OF THE DAY|CROWDED TRADE / PAIN|DESK NOTES|TODAY'S CATALYSTS \(HKT\)|CONTRARIAN / TENSION|LINKS):", re.M)
+SECTION = re.compile(r"^(THEME OF THE DAY|CROWDED TRADE / PAIN|DESK NOTES|HK & CHINA|TODAY'S CATALYSTS \(HKT\)|CONTRARIAN / TENSION|LINKS):", re.M)
 
 
 @dataclass

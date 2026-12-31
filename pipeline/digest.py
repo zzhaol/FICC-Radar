@@ -66,7 +66,7 @@ def fit_bodies(newsletters: list[Newsletter], budget_tokens: int) -> list[str]:
 
 
 def build_user_message(run_at: datetime, market_block: str | None, newsletters: list[Newsletter], cfg: dict,
-                       history: str | None = None) -> tuple[str, dict[str, str]]:
+                       history: str | None = None, headlines: str | None = None) -> tuple[str, dict[str, str]]:
     focus = cfg.get("focus", {})
     head = [
         f"RUN DATE/TIME: {run_at.astimezone(HKT).strftime('%a %d %b %Y %H:%M')} HKT",
@@ -89,9 +89,16 @@ def build_user_message(run_at: datetime, market_block: str | None, newsletters: 
             history,
             "",
         ]
+    short, refs = shorten_links([n.body_text for n in newsletters] + ([headlines] if headlines else []))
+    if headlines:
+        head += [
+            "NEWS HEADLINES (public feeds: headline and summary only; tag in brackets = source; "
+            "Eastmoney items are in Chinese, translate them):",
+            short.pop(),
+            "",
+        ]
     head += [f"NEWSLETTERS ({len(newsletters)}):"]
     fixed = "\n".join(head)
-    short, refs = shorten_links([n.body_text for n in newsletters])
     letters = [Newsletter(n.gmail_id, n.sender, n.subject, n.received_at_utc, b) for n, b in zip(newsletters, short)]
     sys_tokens = estimate_tokens(load_system_prompt())
     budget = cfg["llm"].get("max_input_tokens", 60000) - estimate_tokens(fixed) - sys_tokens - 500
@@ -107,8 +114,8 @@ def retrieval_query(newsletters: list[Newsletter]) -> str:
 
 
 def make_digest(cfg: dict, run_at: datetime, market_block: str | None, newsletters: list[Newsletter],
-                history: str | None = None) -> tuple[LLMResult, int]:
-    user, refs = build_user_message(run_at, market_block, newsletters, cfg, history)
+                history: str | None = None, headlines: str | None = None) -> tuple[LLMResult, int]:
+    user, refs = build_user_message(run_at, market_block, newsletters, cfg, history, headlines)
     est = estimate_tokens(user)
     result = generate(cfg["llm"], load_system_prompt(), user)
     result.text = expand_links(result.text, refs)

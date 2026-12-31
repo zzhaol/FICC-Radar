@@ -48,7 +48,7 @@ def test_monthly_series_hide_weekly_changes(monkeypatch):
     for fn in ("fetch_yahoo", "fetch_fred", "fetch_ust_curve", "fetch_jgb_curve", "fetch_hkma_raw"):
         monkeypatch.setattr(market, fn, lambda *a, **k: (_ for _ in ()).throw(RuntimeError("off")))
     monkeypatch.setattr(asia, "eastmoney", lambda *a, **k: [{"REPORT_DATE": "2026-10-01", "V": 0.7}, {"REPORT_DATE": "2026-11-01", "V": 0.6}])
-    cfg = {"market": {"china_macro": [{"key": "cpi", "name": "CPI", "report": "R", "date_field": "REPORT_DATE", "field": "V"}]}}
+    cfg = {"market": {"energy": False, "china_macro": [{"key": "cpi", "name": "CPI", "report": "R", "date_field": "REPORT_DATE", "field": "V"}]}}
     d = market.build(cfg)
     s = d["series"]["cn:cpi"]
     assert s["group"] == "chinahk" and s["chg_1d"] == -0.1 and s["chg_1w"] is None

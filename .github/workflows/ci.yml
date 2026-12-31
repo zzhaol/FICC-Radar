@@ -32,3 +32,15 @@ jobs:
               print(f"  {k:<18} {s['name']:<26} {s['last']:>10} {s['last_date']}  ({len(s['hist'])} pts)")
           print("errors:", json.dumps(d["errors"], indent=1))
           PY
+      - name: Live news feeds smoke test (counts only, no headline text in public logs)
+        run: |
+          python - <<'PY'
+          import logging
+          from datetime import datetime, timedelta, timezone
+          from pipeline import news
+          from pipeline.config import load_config
+          logging.basicConfig(level=logging.INFO)
+          now = datetime.now(timezone.utc)
+          items, counts = news.collect(load_config(), now - timedelta(hours=26), now)
+          print("news per source (-1 = failed):", counts, "| after de-duplication:", len(items))
+          PY
