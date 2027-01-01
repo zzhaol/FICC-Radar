@@ -1,5 +1,5 @@
 {
- "last_success_utc": "2026-12-31T11:23:08+00:00",
+ "last_success_utc": "2027-01-01T00:00:47+00:00",
  "attempts": {
   "2026-12-12": 1
  },
@@ -683,39 +683,71 @@
    },
    "rag_hits": 6,
    "finished_at": "2026-12-31T11:31:16+00:00"
+  },
+  {
+   "run_date": "2027-01-01",
+   "started_at": "2027-01-01T00:00:47+00:00",
+   "status": "ok",
+   "stage_failed": null,
+   "error_text": null,
+   "newsletters_ingested": 1,
+   "input_tokens": 18325,
+   "output_tokens": 2361,
+   "model": "gemini/gemini-helium",
+   "timings_s": {
+    "preflight": 0.0,
+    "ingest": 0.7,
+    "news": 7.3,
+    "enrich": 81.8,
+    "retrieve": 1.7,
+    "digest": 24.8,
+    "analysis": 12.6,
+    "publish": 0.1
+   },
+   "trigger": "workflow_dispatch",
+   "news_items": 37,
+   "news_sources": {
+    "CNBC": 10,
+    "SCMP": 2,
+    "Eastmoney": 25,
+    "Fed": 0,
+    "HKMA": 0
+   },
+   "rag_hits": 8,
+   "finished_at": "2027-01-01T00:02:56+00:00"
   }
  ],
  "last_run": {
-  "run_date": "2026-12-31",
-  "started_at": "2026-12-31T11:23:08+00:00",
+  "run_date": "2027-01-01",
+  "started_at": "2027-01-01T00:00:47+00:00",
   "status": "ok",
   "stage_failed": null,
   "error_text": null,
-  "newsletters_ingested": 7,
-  "input_tokens": 40008,
-  "output_tokens": 3671,
+  "newsletters_ingested": 1,
+  "input_tokens": 18325,
+  "output_tokens": 2361,
   "model": "gemini/gemini-helium",
   "timings_s": {
    "preflight": 0.0,
-   "ingest": 1.5,
-   "news": 34.6,
-   "enrich": 52.3,
-   "retrieve": 1.2,
-   "digest": 67.7,
-   "analysis": 330.7,
+   "ingest": 0.7,
+   "news": 7.3,
+   "enrich": 81.8,
+   "retrieve": 1.7,
+   "digest": 24.8,
+   "analysis": 12.6,
    "publish": 0.1
   },
   "trigger": "workflow_dispatch",
-  "news_items": 66,
+  "news_items": 37,
   "news_sources": {
-   "CNBC": 15,
-   "SCMP": 15,
-   "Eastmoney": 30,
-   "Fed": 1,
-   "HKMA": 5
+   "CNBC": 10,
+   "SCMP": 2,
+   "Eastmoney": 25,
+   "Fed": 0,
+   "HKMA": 0
   },
-  "rag_hits": 6,
-  "finished_at": "2026-12-31T11:31:16+00:00"
+  "rag_hits": 8,
+  "finished_at": "2027-01-01T00:02:56+00:00"
  },
  "weekly": {
   "attempts": {},
